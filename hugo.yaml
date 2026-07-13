@@ -1,0 +1,23 @@
+module:
+  hugoVersion:
+    extended: true
+
+  mounts:
+    # Workaround for  https://github.com/gohugoio/hugo/issues/6945.
+    - source: assets/scss/bootstrap/_vendor
+      target: assets/scss/bootstrap/vendor
+
+    - source: assets
+      target: assets
+
+  imports:
+    - path: github.com/twbs/bootstrap
+      ignoreConfig: true
+      mounts:
+        - source: scss
+          target: assets/scss/bootstrap
+        - source: js
+          target: assets/js/bootstrap
+        - source: js/index.esm.js
+          target: assets/bootstrap/index.js
+    - path: github.com/gohugoio/hugo-mod-jslibs-dist/popperjs/v2
